@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout พร้อม Sidebar ครบครัน</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        /* จัดโครงสร้างหน้าเว็บหลัก */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+
+        /* เนื้อหาหลัก (ฝั่งซ้าย) */
+        .main-content {
+            flex: 3;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            min-height: 800px;
+        }
+
+        /* แถบด้านข้าง (Sidebar) */
+        .sidebar {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* สไตล์ของกล่อง Widget แต่ละตัวใน Sidebar */
+        .widget {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .widget h3 {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        /* สไตล์ของรายการลิงก์/ข้อความ */
+        .widget ul {
+            list-style: none;
+        }
+
+        .widget ul li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .widget ul li a {
+            text-decoration: none;
+            color: #555;
+            transition: color 0.2s;
+        }
+
+        .widget ul li a:hover {
+            color: #3498db;
+        }
+
+        /* 1. ข่าวล่าสุด / สินค้ายอดนิยม (มีรูปเล็กๆ หรือดีไซน์เป็นระเบียบ) */
+        .news-list li, .product-list li {
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #eee;
+        }
+        .news-list li:last-child, .product-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* 2. ป้ายกำกับ (Tags) */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #ecf0f1;
+            color: #7f8c8d;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .tag:hover {
+            background: #3498db;
+            color: #fff;
+        }
+
+        /* 3. ปฏิทินแบบจำลอง */
+        .calendar-mock {
+            text-align: center;
+            background: #fafafa;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        /* 4. ป้ายประชาสัมพันธ์ (Banner) */
+        .banner-ad {
+            background: linear-gradient(135deg, #e74c3c, #f39c12);
+            color: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .banner-ad:hover {
+            transform: scale(1.02);
+        }
+
+        /* รองรับหน้าจอมือถือ (Responsive) */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <main class="main-content">
+            <h2>เนื้อหาหลักของเว็บไซต์ (Main Content)</h2>
+            <p style="margin-top: 15px; color: #666; line-height: 1.6;">
+                นี่คือพื้นที่สำหรับแสดงบทความ สินค้า หรือเนื้อหาหลักที่คุณต้องการให้ผู้ใช้งานเปิดอ่าน...
+            </p>
+        </main>
+
+        <aside class="sidebar">
+            
+            <div class="banner-ad">
+                🔥 โปรโมชันลดกระหน่ำ 50%!<br>
+                <span style="font-size: 0.8rem; font-weight: normal;">คลิกเพื่อดูโค้ดส่วนลด</span>
+            </div>
+
+            <div class="widget">
+                <h3>เมนูลัด</h3>
+                <ul>
+                    <li><a href="#">หน้าแรก</a></li>
+                    <li><a href="#">วิธีการสั่งซื้อสินค้า</a></li>
+                    <li><a href="#">แจ้งชำระเงิน</a></li>
+                    <li><a href="#">ติดต่อเรา</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>ข่าวล่าสุด</h3>
+                <ul class="news-list">
+                    <li><a href="#">📢 ประกาศวันหยุดเทศกาลปีใหม่</a></li>
+                    <li><a href="#">🌐 อัปเดตระบบระบบชำระเงินเวอร์ชันใหม่</a></li>
+                    <li><a href="#">📝 สรุปฟีเจอร์เด็ดที่กำลังจะมาเร็ว ๆ นี้</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>หมวดหมู่</h3>
+                <ul>
+                    <li><a href="#">📁 เทคโนโลยี (12)</a></li>
+                    <li><a href="#">📁 ไลฟ์สไตล์ (8)</a></li>
+                    <li><a href="#">📁 แฟชั่นการแต่งตัว (15)</a></li>
+                    <li><a href="#">📁 สุขภาพและอาหาร (9)</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>สินค้ายอดนิยม</h3>
+                <ul class="product-list">
+                    <li><a href="#">⭐ หูฟังบลูทูธไร้สาย Pro 5</a></li>
+                    <li><a href="#">⭐ เคสมือถือกันกระแทก Premium</a></li>
+                    <li><a href="#">⭐ สายชาร์จเร็ว Fast Charge 100W</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>ป้ายกำกับ (Tags)</h3>
+                <div class="tags-container">
+                    <a href="#" class="tag">Gadget</a>
+                    <a href="#" class="tag">Review</a>
+                    <a href="#" class="tag">Sale</a>
+                    <a href="#" class="tag">Coding</a>
+                    <a href="#" class="tag">WordPress</a>
+                    <a href="#" class="tag">Design</a>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>ปฏิทินกิจกรรม</h3>
+                <div class="calendar-mock">
+                    📅 มิถุนายน 2026
+                    <div style="font-size: 0.8rem; color: #7f8c8d; margin-top: 5px;">
+                        (ไม่มีกิจกรรมในวันนี้)
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</body>
+</html>
